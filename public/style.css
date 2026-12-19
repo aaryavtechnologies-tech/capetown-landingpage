@@ -1,0 +1,275 @@
+/* ==========================================================================
+   CAPETOWN HEIGHTS – NO-BG 14-FLOOR DRAPED BUILDING COMING SOON LANDING PAGE
+   ========================================================================== */
+:root {
+  --bg-ivory: #FAF5ED;
+  --bg-sand: #F2E5D1;
+  --mocha: #523422;
+  --espresso: #2D1B10;
+  --gold: #C69A64;
+  --crimson: #A81B22;
+  --crimson-deep: #58070D;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--espresso);
+  background: radial-gradient(circle at 12% 18%, #FFFDF9 0%, var(--bg-ivory) 52%, var(--bg-sand) 100%);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.lp-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lp-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+.lp-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(1.5rem, 3.5dvh, 3rem);
+}
+
+.lp-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+/* ---------- LEFT COLUMN: LARGER LOGO & LARGER COMING SOON ---------- */
+.lp-info-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(1.75rem, 4dvh, 3.25rem);
+}
+
+.lp-logo-link {
+  display: inline-block;
+  text-decoration: none;
+  max-width: 100%;
+}
+
+.lp-capetown-logo {
+  height: clamp(86px, 8vw, 134px);
+  width: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0.86) contrast(1.16) drop-shadow(0 3px 10px rgba(45, 27, 16, 0.16));
+}
+
+.lp-coming-soon {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3.6rem, 2.2rem + 5.6vw, 7.25rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  color: var(--espresso);
+}
+
+/* ---------- RIGHT COLUMN: NO-BG 14-FLOOR BUILDING + MASKED RED CLOTH ---------- */
+.lp-visual-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.lp-tower-wrap {
+  position: relative;
+  height: clamp(460px, 76dvh, 760px);
+  aspect-ratio: 960 / 1489;
+  max-width: 100%;
+  background: transparent;
+  filter: drop-shadow(0 24px 40px rgba(45, 27, 16, 0.25));
+}
+
+.lp-tower-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.lp-red-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-mask-image: url("building-cutout.png");
+  mask-image: url("building-cutout.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.lp-red-veil-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- MINIMAL FOOTER ---------- */
+.lp-footer {
+  background: linear-gradient(90deg, #523422 0%, #6E472F 100%);
+  color: #F7EFE4;
+  padding: 0.9rem 0;
+  font-size: 0.82rem;
+}
+
+.lp-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.lp-footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lp-tc-link {
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lp-tc-link:hover {
+  color: #F7DFB9;
+  text-decoration: underline;
+}
+
+/* ---------- FLOATING CALL & WHATSAPP ---------- */
+.lp-floating-stack {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(3.6rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.lp-float-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lp-float-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+}
+
+.lp-float-call {
+  background: linear-gradient(135deg, #6E472F 0%, #9E6B42 100%);
+  border: 1px solid rgba(225, 192, 142, 0.55);
+}
+
+.lp-float-wa {
+  background: #25D366;
+}
+
+.lp-float-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- TABLET & MOBILE RESPONSIVENESS ---------- */
+@media (max-width: 900px) {
+  .lp-main {
+    padding-block: 2rem 3rem;
+  }
+
+  .lp-split-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    justify-items: center;
+  }
+
+  .lp-info-col {
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .lp-capetown-logo {
+    height: clamp(72px, 16vw, 102px);
+  }
+
+  .lp-coming-soon {
+    font-size: clamp(3.25rem, 12vw, 4.75rem);
+  }
+
+  .lp-tower-wrap {
+    height: auto;
+    width: min(86vw, 390px);
+  }
+}
+
+@media (max-width: 540px) {
+  .lp-main {
+    padding-block: 1.75rem 3.5rem;
+  }
+
+  .lp-capetown-logo {
+    height: clamp(66px, 17vw, 88px);
+  }
+
+  .lp-coming-soon {
+    font-size: clamp(3rem, 13.5vw, 4rem);
+  }
+
+  .lp-tower-wrap {
+    width: min(88vw, 340px);
+  }
+
+  .lp-footer {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .lp-footer-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .lp-floating-stack {
+    right: max(0.85rem, env(safe-area-inset-right));
+    bottom: max(4.25rem, env(safe-area-inset-bottom));
+  }
+}
